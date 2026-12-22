@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Test call – WebRTC Lens</title>
+    <style>
+      @font-face { font-family: "Bricolage Grotesque"; src: url(./fonts/bricolage-grotesque-latin-wght-normal.woff2) format("woff2"); font-weight: 200 800; font-display: swap; }
+      :root { color-scheme: light; }
+      body { margin: 0; padding: 20px; font: 15px/1.5 "Bricolage Grotesque", system-ui, sans-serif; }
+      video { width: 100%; border-radius: 10px; background: #000; }
+      button { padding: 9px 16px; font: inherit; }
+    </style>
+  </head>
+  <body>
+    <h1>Test call</h1>
+    <p>This window calls itself with a moving picture. It does not use your camera or microphone. Keep it visible next to the dashboard.</p>
+    <video id="video" autoplay muted playsinline></video>
+    <p id="status" role="status">Starting…</p>
+    <button id="end" type="button">End call</button>
+    <script src="./test-call.js"></script>
+  </body>
+</html>

@@ -1,0 +1,19 @@
+{
+  "name": "webrtc-lens",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "shared",
+    "extension",
+    "site"
+  ],
+  "scripts": {
+    "dev:site": "npm run dev -w site",
+    "dev:extension": "npm run dev -w extension",
+    "build": "npm run build -w site && npm run build -w extension",
+    "typecheck": "tsc --noEmit -p shared && tsc --noEmit -p extension && tsc --noEmit -p site"
+  },
+  "devDependencies": {
+    "typescript": "^7.1.2"
+  }
+}
