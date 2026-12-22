@@ -1,7 +1,5 @@
 # Store listing texts
 
-Replace `SITE_URL` with the public address of the dashboard.
-
 ## Basics
 
 - **Name:** WebRTC Lens
@@ -9,8 +7,8 @@ Replace `SITE_URL` with the public address of the dashboard.
 - **Language:** English
 - **Developer:** Arjun Shaji
 - **Contact:** arjunshajitech@gmail.com
-- **Website:** SITE_URL
-- **Privacy policy:** SITE_URL/privacy.html
+- **Website:** https://webrtc.arjunshaji.me
+- **Privacy policy:** https://webrtc.arjunshaji.me/privacy.html
 
 ## Short description
 
@@ -62,6 +60,6 @@ Not sold, not used for advertising or credit decisions, not used for anything ot
 
 ## Notes for reviewers
 
-1. Install the extension and open SITE_URL.
-2. Open SITE_URL/test-call.html in a second window. It makes a call to itself without a camera or microphone.
+1. Install the extension and open https://webrtc.arjunshaji.me.
+2. Open https://webrtc.arjunshaji.me/test-call.html in a second window. It makes a call to itself without a camera or microphone.
 3. Two connections appear on the dashboard. Click one, then click a stream to see its values and graphs.

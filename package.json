@@ -10,8 +10,9 @@
   "scripts": {
     "dev:site": "npm run dev -w site",
     "dev:extension": "npm run dev -w extension",
-    "build": "npm run build -w site && npm run build -w extension",
-    "typecheck": "tsc --noEmit -p shared && tsc --noEmit -p extension && tsc --noEmit -p site"
+    "build": "npm run package && npm run build -w site",
+    "typecheck": "tsc --noEmit -p shared && tsc --noEmit -p extension && tsc --noEmit -p site",
+    "package": "npm run zip -w extension && mkdir -p site/public/downloads && cp extension/.output/webrtc-lens-chrome.zip extension/.output/webrtc-lens-firefox.zip site/public/downloads/"
   },
   "devDependencies": {
     "typescript": "^7.1.2"

@@ -3,6 +3,8 @@ import { defineConfig } from 'wxt';
 const sites = ['http://*/*', 'https://*/*'];
 
 export default defineConfig({
+  // Fixed names, because the website links to these files.
+  zip: { artifactTemplate: 'webrtc-lens-{{browser}}.zip' },
   manifest: ({ browser }) => ({
     name: 'WebRTC Lens',
     description: 'See the quality of your live WebRTC calls in a simple dashboard. Data stays in your browser.',

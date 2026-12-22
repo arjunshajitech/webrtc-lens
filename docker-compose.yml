@@ -1,0 +1,8 @@
+services:
+  webrtc-lens:
+    image: webrtc-lens:latest
+    build: .
+    container_name: webrtc-lens
+    restart: always
+    ports:
+      - "7732:8080"

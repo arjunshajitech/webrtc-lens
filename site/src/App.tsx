@@ -3,6 +3,7 @@ import { useMemo, useRef, useState } from 'react';
 import { browserFacts, detectBrowser, type BrowserInfo } from './browser';
 import { Details, Facts } from './Details';
 import { rate, show, siteName } from './format';
+import { ManualInstall } from './Install';
 import { ReportView } from './ReportView';
 import { openReport, type Report } from './report';
 import { clearEnded, connectionState, useStore, type Connection } from './store';
@@ -138,13 +139,6 @@ export function App() {
 
 function Setup({ browser, status }: { browser: BrowserInfo; status: 'checking' | 'missing' | 'outdated' }) {
   if (status === 'checking') return <p className="panel">Looking for the extension…</p>;
-  if (status === 'outdated')
-    return (
-      <section className="panel">
-        <h2>Update needed</h2>
-        <p>Your browser is running an older copy of the extension. Update it (if you loaded it manually, click its reload icon on the extensions page), then reload this page and your call tab.</p>
-      </section>
-    );
   if (!browser.supported)
     return (
       <section className="panel">
@@ -157,22 +151,31 @@ function Setup({ browser, status }: { browser: BrowserInfo; status: 'checking' |
     );
   return (
     <section className="panel setup">
-      <h2>See your live calls in {browser.name}</h2>
-      <p>Browsers do not let a website read calls in other tabs, so a small extension is needed once.</p>
-      <ol>
-        <li>
-          {browser.storeUrl ? (
+      {status === 'outdated' ? (
+        <>
+          <h2>Update needed</h2>
+          <p>Your browser is running a different version of the extension. Remove the old one from your browser’s extensions page, then install the current one.</p>
+        </>
+      ) : (
+        <>
+          <h2>See your live calls in {browser.name}</h2>
+          <p>Browsers do not let a website read calls in other tabs, so a small extension is needed once.</p>
+        </>
+      )}
+      {browser.storeUrl ? (
+        <ol>
+          <li>
             <a className="primary" href={browser.storeUrl} target="_blank" rel="noreferrer">
               Get the extension for {browser.name}
             </a>
-          ) : (
-            'Install the WebRTC Lens extension. It is not in the store yet, so load it manually as described in the project README.'
-          )}
-        </li>
-        <li>Reload this page.</li>
-        <li>Join a call. If you are already in one, reload its tab.</li>
-      </ol>
-      <button type="button" className="primary" onClick={() => location.reload()}>
+          </li>
+          <li>Reload this page.</li>
+          <li>Join a call. If you are already in one, reload its tab.</li>
+        </ol>
+      ) : (
+        <ManualInstall browser={browser} />
+      )}
+      <button type="button" className="button" onClick={() => location.reload()}>
         I installed it, reload
       </button>
     </section>

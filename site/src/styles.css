@@ -94,3 +94,7 @@ main > section:not(.panel) > h2 { text-align: center; }
 .all-graphs .title { flex-wrap: wrap; margin-bottom: 12px; }
 .graph figcaption { font-size: 13px; overflow-wrap: anywhere; }
 
+.choices { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+.choices button { padding: 6px 12px; border: 1px solid var(--border); border-radius: 8px; background: none; }
+.choices button[aria-pressed="true"] { font-weight: 600; border-color: var(--ink-2); }
+code { padding: 2px 6px; border-radius: 6px; background: var(--grid); font-size: 14px; overflow-wrap: anywhere; }
